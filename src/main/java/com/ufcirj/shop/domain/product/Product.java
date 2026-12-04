@@ -1,0 +1,79 @@
+package com.ufcirj.shop.domain.product;
+
+import java.util.UUID;
+
+import com.ufcirj.shop.domain.money.Money;
+import com.ufcirj.shop.domain.promotion.Promotion;
+import com.ufcirj.shop.domain.semester.Semester;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+
+@Entity
+public class Product {
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.UUID)
+  private UUID id;
+  private String name;
+  private String imageUrl;
+  private int stock;
+  private int totalUnitsSold;
+  private Semester release;
+  private Money price;
+  @ManyToOne
+  private Promotion promotion;
+
+  protected Product() {
+  }
+
+  public Product(String name, String imageUrl, int stock, Semester release, Money price) {
+    this.name = name;
+    this.imageUrl = imageUrl;
+    this.stock = stock;
+    this.release = release;
+    this.price = price;
+
+    this.totalUnitsSold = 0;
+    this.promotion = null;
+  }
+
+  public UUID getId() {
+    return id;
+  }
+
+  public String getName() {
+    return name;
+  }
+
+  public String getImageUrl() {
+    return this.imageUrl;
+  }
+
+  public int getStock() {
+    return stock;
+  }
+
+  public int getTotalUnitsSold() {
+    return totalUnitsSold;
+  }
+
+  public Semester getRelease() {
+    return release;
+  }
+
+  public Money getPrice() {
+    return price;
+  }
+
+  public Promotion getPromotion() {
+    return promotion;
+  }
+
+  public void setPromotion(Promotion promotion) {
+    this.promotion = promotion;
+  }
+}

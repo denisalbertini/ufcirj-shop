@@ -1,0 +1,84 @@
+package com.ufcirj.shop.product;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.UUID;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.data.domain.Page;
+import org.springframework.test.context.jdbc.Sql;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.postgresql.PostgreSQLContainer;
+import org.testcontainers.utility.DockerImageName;
+
+import com.ufcirj.shop.domain.money.Money;
+import com.ufcirj.shop.domain.product.Product;
+import com.ufcirj.shop.domain.product.ProductRepository;
+import com.ufcirj.shop.domain.product.ProductService;
+import com.ufcirj.shop.domain.promotion.Promotion;
+import com.ufcirj.shop.domain.semester.Semester;
+
+@SpringBootTest
+@Testcontainers
+@Sql(scripts = "/sql/product_test_data.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_CLASS)
+public class ProductServiceIntegrationTest {
+
+  @Container
+  @ServiceConnection
+  private static final PostgreSQLContainer postgres = new PostgreSQLContainer(
+      DockerImageName.parse("postgres:18-alpine"));
+
+  @Autowired
+  ProductService productService;
+
+  @Autowired
+  ProductRepository productRepository;
+
+  @Test
+  void itShouldReturnTheFirstProductsPage() {
+    Page<Product> productsPage = productService.getProductsPage(0, 2);
+
+    assertEquals(0, productsPage.getNumber());
+    assertEquals(2, productsPage.getTotalPages());
+    assertEquals(true, productsPage.hasNext());
+    assertEquals(false, productsPage.hasPrevious());
+  }
+
+  @Test
+  void itShouldReturnTheSecondProductsPage() {
+    Page<Product> productsPage = productService.getProductsPage(1, 2);
+
+    assertEquals(1, productsPage.getNumber());
+    assertEquals(2, productsPage.getTotalPages());
+    assertEquals(false, productsPage.hasNext());
+    assertEquals(true, productsPage.hasPrevious());
+  }
+
+  @Test
+  void itShouldGetTheProductById() {
+    UUID id = UUID.fromString("84490d7b-5f06-4443-b064-ef1cd76b9ced");
+    String name = "Neko Shirt";
+    String imageUrl = "/src/img/neko_shirt.webp";
+    int stock = 120;
+    int totalUnitsSold = 450;
+    Semester release = Semester.of(2024, 1);
+    Money price = Money.of(5990);
+    Promotion promotion = null;
+
+    Product product = productService.getProductById(id);
+
+    assertEquals(id, product.getId());
+    assertEquals(name, product.getName());
+    assertEquals(imageUrl, product.getImageUrl());
+    assertEquals(stock, product.getStock());
+    assertEquals(totalUnitsSold, product.getTotalUnitsSold());
+    assertEquals(release.getHalf(), product.getRelease().getHalf());
+    assertEquals(release.getYear(), product.getRelease().getYear());
+    assertEquals(price.getAmountInCents(), product.getPrice().getAmountInCents());
+    assertEquals(promotion, product.getPromotion());
+  }
+}

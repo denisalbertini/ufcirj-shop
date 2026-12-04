@@ -34,6 +34,8 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(Exception.class)
   public ResponseEntity<ErrorResponse> handleEverythingElse(Exception e) {
+    e.printStackTrace();
+
     ErrorResponse response = new ErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, List.of(e.getMessage()));
 
     return ResponseEntity.status(response.getStatus()).body(response);
