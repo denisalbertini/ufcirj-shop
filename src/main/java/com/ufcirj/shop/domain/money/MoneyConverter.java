@@ -13,6 +13,6 @@ public class MoneyConverter implements AttributeConverter<Money, Integer> {
 
   @Override
   public Money convertToEntityAttribute(Integer amountInCents) {
-    return new Money(amountInCents);
+    return Money.of(amountInCents);
   }
 }

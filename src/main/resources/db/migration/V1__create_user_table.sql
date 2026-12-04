@@ -1,6 +1,6 @@
 CREATE TYPE user_role AS ENUM ('Student', 'Employee');
 
-CREATE TABLE "User" (
+CREATE TABLE "user" (
   id UUID PRIMARY KEY DEFAULT uuidv7(),
   name VARCHAR(50) NOT NULL,
   surname VARCHAR(100) NOT NULL,

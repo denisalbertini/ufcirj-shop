@@ -15,10 +15,16 @@ public class Money {
   protected Money() {
   }
 
-  public Money(int amountInCents) {
-    this.validateAmountInCents(amountInCents);
-
+  private Money(int amountInCents) {
     this.amountInCents = amountInCents;
+  }
+
+  public static Money of(int amountInCents) {
+    if (amountInCents < 0) {
+      throw new HttpException(HttpStatus.BAD_REQUEST, MoneyMessages.INVALID_AMOUNT);
+    }
+
+    return new Money(amountInCents);
   }
 
   public int getAmountInCents() {
@@ -28,12 +34,6 @@ public class Money {
   public String getFormattedAmount() {
     return NumberFormat.getNumberInstance(Locale.of("pt", "BR"))
         .format(BigDecimal.valueOf(this.amountInCents).movePointLeft(2));
-  }
-
-  private void validateAmountInCents(int amountInCents) {
-    if (amountInCents < 0) {
-      throw new HttpException(HttpStatus.BAD_REQUEST, MoneyMessages.INVALID_AMOUNT);
-    }
   }
 
   public void add(Money amount) {

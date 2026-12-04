@@ -74,7 +74,7 @@ public class UserControllerTest {
 
   @Test
   void itShouldReturnTheActiveUser() throws Exception {
-    User user = new Student("name", "surname", "registration", "email", "password", new Money(0));
+    User user = new Student("name", "surname", "registration", "email", "password", Money.of(0));
 
     BDDMockito.given(userService.getActiveUser()).willReturn(user);
 

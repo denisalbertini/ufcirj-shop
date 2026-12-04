@@ -1,4 +1,4 @@
-INSERT INTO "User" (id, name, surname, registration, email, password, balance, role) VALUES 
+INSERT INTO "user" (id, name, surname, registration, email, password, balance, role) VALUES 
 (
   'd4314882-012b-4b84-9626-4208f4ed8264', 
   'Student', 
