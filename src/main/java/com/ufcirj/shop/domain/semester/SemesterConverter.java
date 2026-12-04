@@ -5,7 +5,6 @@ import jakarta.persistence.Converter;
 
 @Converter(autoApply = true)
 public class SemesterConverter implements AttributeConverter<Semester, String> {
-
   @Override
   public String convertToDatabaseColumn(Semester attribute) {
     return attribute.getYear() + "-" + attribute.getHalf();

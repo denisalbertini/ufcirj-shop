@@ -1,9 +1,13 @@
 package com.ufcirj.shop.product;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
+import com.ufcirj.shop.domain.money.Money;
+import com.ufcirj.shop.domain.product.Product;
+import com.ufcirj.shop.domain.product.ProductRepository;
+import com.ufcirj.shop.domain.product.ProductService;
+import com.ufcirj.shop.domain.promotion.Promotion;
+import com.ufcirj.shop.domain.semester.Semester;
 import java.util.UUID;
-
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -15,26 +19,16 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
-import com.ufcirj.shop.domain.money.Money;
-import com.ufcirj.shop.domain.product.Product;
-import com.ufcirj.shop.domain.product.ProductRepository;
-import com.ufcirj.shop.domain.product.ProductService;
-import com.ufcirj.shop.domain.promotion.Promotion;
-import com.ufcirj.shop.domain.semester.Semester;
-
 @SpringBootTest
 @Testcontainers
 @Sql(scripts = "/sql/product_test_data.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_CLASS)
 public class ProductServiceIntegrationTest {
-
   @Container
   @ServiceConnection
-  private static final PostgreSQLContainer postgres = new PostgreSQLContainer(
-      DockerImageName.parse("postgres:18-alpine"));
-
+  private static final PostgreSQLContainer postgres =
+      new PostgreSQLContainer(DockerImageName.parse("postgres:18-alpine"));
   @Autowired
   ProductService productService;
-
   @Autowired
   ProductRepository productRepository;
 

@@ -151,6 +151,30 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
+
+			<plugin>
+				<groupId>com.diffplug.spotless</groupId>
+				<artifactId>spotless-maven-plugin</artifactId>
+				<version>3.12.0</version>
+				<configuration>
+					<java>
+						<princeOfSpace>
+							<indentSize>2</indentSize>
+							<lineLength>100</lineLength>
+							<trailingCommas>true</trailingCommas>
+						</princeOfSpace>
+						<formatAnnotations />
+					</java>
+				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>check</goal>
+						</goals>
+						<phase>compile</phase>
+					</execution>
+				</executions>
+			</plugin>
 		</plugins>
 	</build>
 

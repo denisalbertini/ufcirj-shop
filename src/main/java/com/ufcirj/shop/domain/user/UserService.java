@@ -1,18 +1,15 @@
 package com.ufcirj.shop.domain.user;
 
+import com.ufcirj.shop.exception.HttpException;
+import com.ufcirj.shop.session.Session;
 import java.util.Optional;
 import java.util.UUID;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.ufcirj.shop.exception.HttpException;
-import com.ufcirj.shop.session.Session;
-
 @Service
 public class UserService {
-
   private final UserRepository userRepository;
   private final Session session;
   private final Argon2PasswordEncoder passwordEncoder;
@@ -30,10 +27,11 @@ public class UserService {
       throw new HttpException(HttpStatus.BAD_REQUEST, UserMessages.LOGGED_IN_ALREADY);
     }
 
-    Optional<User> userRecord = this.userRepository.findByRegistrationOrEmail(identifier, identifier);
+    Optional<User> userRecord =
+        this.userRepository.findByRegistrationOrEmail(identifier, identifier);
 
-    if (userRecord.isEmpty() ||
-        !this.passwordEncoder.matches(password, userRecord.get().getPassword())) {
+    if (userRecord.isEmpty()
+        || !this.passwordEncoder.matches(password, userRecord.get().getPassword())) {
       throw new HttpException(HttpStatus.BAD_REQUEST, UserMessages.INVALID_CREDENTIALS);
     }
 

@@ -1,11 +1,9 @@
 package com.ufcirj.shop.exception;
 
 import java.util.List;
-
 import org.springframework.http.HttpStatus;
 
 public class HttpException extends RuntimeException {
-
   private HttpStatus status;
   private List<String> errors;
 

@@ -1,15 +1,12 @@
 package com.ufcirj.shop.domain.money;
 
+import com.ufcirj.shop.exception.HttpException;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.util.Locale;
-
 import org.springframework.http.HttpStatus;
 
-import com.ufcirj.shop.exception.HttpException;
-
 public class Money {
-
   private int amountInCents;
 
   protected Money() {
@@ -32,8 +29,9 @@ public class Money {
   }
 
   public String getFormattedAmount() {
-    return NumberFormat.getNumberInstance(Locale.of("pt", "BR"))
-        .format(BigDecimal.valueOf(this.amountInCents).movePointLeft(2));
+    return NumberFormat
+      .getNumberInstance(Locale.of("pt", "BR"))
+      .format(BigDecimal.valueOf(this.amountInCents).movePointLeft(2));
   }
 
   public void add(Money amount) {

@@ -1,9 +1,6 @@
 package com.ufcirj.shop.domain.user;
 
-import java.util.UUID;
-
 import com.ufcirj.shop.domain.money.Money;
-
 import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -12,13 +9,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 import jakarta.persistence.Table;
+import java.util.UUID;
 
 @Entity
 @Table(name = "\"user\"")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "role")
 public abstract class User {
-
   @Id
   @GeneratedValue(strategy = GenerationType.UUID)
   private UUID id;
@@ -32,7 +29,14 @@ public abstract class User {
   protected User() {
   }
 
-  public User(String name, String surname, String registration, String email, String password, Money balance) {
+  public User(
+      String name,
+      String surname,
+      String registration,
+      String email,
+      String password,
+      Money balance
+  ) {
     this.name = name;
     this.surname = surname;
     this.registration = registration;

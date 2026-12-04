@@ -1,13 +1,11 @@
 package com.ufcirj.shop.domain.percentage;
 
-import java.math.BigDecimal;
-
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
+import java.math.BigDecimal;
 
 @Converter(autoApply = true)
 public class PercentageConverter implements AttributeConverter<Percentage, BigDecimal> {
-
   @Override
   public BigDecimal convertToDatabaseColumn(Percentage attribute) {
     return attribute.getValue();

@@ -5,7 +5,6 @@ import jakarta.persistence.Converter;
 
 @Converter(autoApply = true)
 public class MoneyConverter implements AttributeConverter<Money, Integer> {
-
   @Override
   public Integer convertToDatabaseColumn(Money balance) {
     return balance.getAmountInCents();

@@ -1,19 +1,16 @@
 package com.ufcirj.shop.domain.product;
 
+import com.ufcirj.shop.exception.HttpException;
 import java.util.Optional;
 import java.util.UUID;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
-import com.ufcirj.shop.exception.HttpException;
-
 @Service
 public class ProductService {
-
   private final ProductRepository productRepository;
 
   public ProductService(ProductRepository productRepository) {

@@ -1,11 +1,9 @@
 package com.ufcirj.shop.domain.semester;
 
+import com.ufcirj.shop.exception.HttpException;
 import org.springframework.http.HttpStatus;
 
-import com.ufcirj.shop.exception.HttpException;
-
 public class Semester {
-
   private int year;
   private int half;
 

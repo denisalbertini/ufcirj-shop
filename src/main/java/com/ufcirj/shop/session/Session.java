@@ -1,13 +1,11 @@
 package com.ufcirj.shop.session;
 
-import org.springframework.stereotype.Component;
-
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import org.springframework.stereotype.Component;
 
 @Component
 public class Session {
-
   private final HttpServletRequest request;
 
   protected Session(HttpServletRequest request) {

@@ -1,20 +1,17 @@
 package com.ufcirj.shop.domain.product;
 
-import java.util.UUID;
-
 import com.ufcirj.shop.domain.money.Money;
 import com.ufcirj.shop.domain.promotion.Promotion;
 import com.ufcirj.shop.domain.semester.Semester;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import java.util.UUID;
 
 @Entity
 public class Product {
-
   @Id
   @GeneratedValue(strategy = GenerationType.UUID)
   private UUID id;

@@ -2,9 +2,12 @@ package com.ufcirj.shop.user;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-
+import com.ufcirj.shop.domain.user.User;
+import com.ufcirj.shop.domain.user.UserMessages;
+import com.ufcirj.shop.domain.user.UserRepository;
+import com.ufcirj.shop.domain.user.UserService;
+import com.ufcirj.shop.exception.HttpException;
 import java.util.List;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,34 +22,23 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
-import com.ufcirj.shop.domain.user.User;
-import com.ufcirj.shop.domain.user.UserMessages;
-import com.ufcirj.shop.domain.user.UserRepository;
-import com.ufcirj.shop.domain.user.UserService;
-import com.ufcirj.shop.exception.HttpException;
-
 @SpringBootTest
 @Testcontainers
 @Sql(scripts = "/sql/user_test_data.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_CLASS)
 public class UserServiceIntegrationTest {
-
   @Container
   @ServiceConnection
-  private static final PostgreSQLContainer postgres = new PostgreSQLContainer(
-      DockerImageName.parse("postgres:18-alpine"));
-
+  private static final PostgreSQLContainer postgres =
+      new PostgreSQLContainer(DockerImageName.parse("postgres:18-alpine"));
   @Container
   @ServiceConnection
   @SuppressWarnings("resource")
-  private static final GenericContainer<?> redis = new GenericContainer<>(DockerImageName.parse("redis:8.12-alpine"))
-      .withExposedPorts(6379);
-
+  private static final GenericContainer<?> redis =
+      new GenericContainer<>(DockerImageName.parse("redis:8.12-alpine")).withExposedPorts(6379);
   @Autowired
   UserService userService;
-
   @Autowired
   UserRepository userRepository;
-
   @Autowired
   RedisConnectionFactory redisConnectionFactory;
 
@@ -61,9 +53,8 @@ public class UserServiceIntegrationTest {
     String password = "student";
     userService.login(registration, password);
 
-    HttpException e = assertThrows(
-        HttpException.class,
-        () -> userService.login(registration, password));
+    HttpException e =
+        assertThrows(HttpException.class, () -> userService.login(registration, password));
 
     assertEquals(HttpStatus.BAD_REQUEST, e.getStatus());
     assertEquals(List.of(UserMessages.LOGGED_IN_ALREADY), e.getErrors());
@@ -74,9 +65,8 @@ public class UserServiceIntegrationTest {
     String registration = "wrong";
     String password = "student";
 
-    HttpException e = assertThrows(
-        HttpException.class,
-        () -> userService.login(registration, password));
+    HttpException e =
+        assertThrows(HttpException.class, () -> userService.login(registration, password));
 
     assertEquals(HttpStatus.BAD_REQUEST, e.getStatus());
     assertEquals(List.of(UserMessages.INVALID_CREDENTIALS), e.getErrors());
@@ -87,9 +77,7 @@ public class UserServiceIntegrationTest {
     String email = "wrong";
     String password = "student";
 
-    HttpException e = assertThrows(
-        HttpException.class,
-        () -> userService.login(email, password));
+    HttpException e = assertThrows(HttpException.class, () -> userService.login(email, password));
 
     assertEquals(HttpStatus.BAD_REQUEST, e.getStatus());
     assertEquals(List.of(UserMessages.INVALID_CREDENTIALS), e.getErrors());
@@ -100,9 +88,7 @@ public class UserServiceIntegrationTest {
     String email = "student@ufci-rj.br";
     String password = "wrong";
 
-    HttpException e = assertThrows(
-        HttpException.class,
-        () -> userService.login(email, password));
+    HttpException e = assertThrows(HttpException.class, () -> userService.login(email, password));
 
     assertEquals(HttpStatus.BAD_REQUEST, e.getStatus());
     assertEquals(List.of(UserMessages.INVALID_CREDENTIALS), e.getErrors());
@@ -132,9 +118,7 @@ public class UserServiceIntegrationTest {
 
   @Test
   void itShouldThrowWhenTryingToLogoutWithNoActiveUser() {
-    HttpException e = assertThrows(
-        HttpException.class,
-        () -> userService.logout());
+    HttpException e = assertThrows(HttpException.class, () -> userService.logout());
 
     assertEquals(HttpStatus.BAD_REQUEST, e.getStatus());
     assertEquals(List.of(UserMessages.NO_USER_LOGGED_IN), e.getErrors());
@@ -154,9 +138,7 @@ public class UserServiceIntegrationTest {
 
   @Test
   void itShouldThrowWhenTryingToGetTheActiveUserButThereIsNone() {
-    HttpException e = assertThrows(
-        HttpException.class,
-        () -> userService.getActiveUser());
+    HttpException e = assertThrows(HttpException.class, () -> userService.getActiveUser());
 
     assertEquals(HttpStatus.NOT_FOUND, e.getStatus());
     assertEquals(List.of(UserMessages.NO_USER_LOGGED_IN), e.getErrors());
