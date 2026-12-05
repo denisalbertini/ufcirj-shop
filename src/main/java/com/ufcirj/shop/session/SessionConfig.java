@@ -9,7 +9,7 @@ import tools.jackson.databind.jsontype.BasicPolymorphicTypeValidator;
 @Configuration
 public class SessionConfig {
   @Bean
-  RedisSerializer<Object> springSessionDefaultSerializer() {
+  RedisSerializer<Object> springSessionDefaultRedisSerializer() {
     BasicPolymorphicTypeValidator validator = BasicPolymorphicTypeValidator
       .builder()
       .allowIfSubType("com.ufcirj.")
