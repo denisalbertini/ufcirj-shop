@@ -31,14 +31,14 @@ public class Money {
   public String getFormattedAmount() {
     return NumberFormat
       .getNumberInstance(Locale.of("pt", "BR"))
-      .format(BigDecimal.valueOf(this.amountInCents).movePointLeft(2));
+      .format(BigDecimal.valueOf(amountInCents).movePointLeft(2));
   }
 
   public void add(Money amount) {
-    this.amountInCents += amount.getAmountInCents();
+    amountInCents += amount.getAmountInCents();
   }
 
   public void deduct(Money amount) {
-    this.amountInCents -= amount.getAmountInCents();
+    amountInCents -= amount.getAmountInCents();
   }
 }

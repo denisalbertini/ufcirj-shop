@@ -1,5 +1,5 @@
 package com.ufcirj.shop.domain.semester;
 
 public class SemesterMessages {
-  public static String INVALID_HALF = "Semester half must be 1 or 2";
+  public static final String INVALID_HALF = "Semester half must be 1 or 2";
 }

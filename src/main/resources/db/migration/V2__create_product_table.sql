@@ -6,7 +6,7 @@ CREATE TABLE Promotion (
 
 CREATE TABLE Product (
   id UUID PRIMARY KEY DEFAULT uuidv7(),
-  name VARCHAR(100) NOT NULL,
+  name VARCHAR(100) NOT NULL UNIQUE,
   image_url VARCHAR(255) NOT NULL,
   stock INT NOT NULL,
   total_units_sold INT NOT NULL,

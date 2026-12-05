@@ -29,7 +29,7 @@ public abstract class User {
   protected User() {
   }
 
-  public User(
+  protected User(
       String name,
       String surname,
       String registration,
@@ -76,6 +76,6 @@ public abstract class User {
   public abstract UserRole getRole();
 
   public String getFullName() {
-    return this.name + " " + this.surname;
+    return name + " " + surname;
   }
 }

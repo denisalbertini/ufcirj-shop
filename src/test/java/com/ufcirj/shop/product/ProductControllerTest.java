@@ -30,8 +30,8 @@ public class ProductControllerTest {
   @Test
   void itShouldGetTheProductsPage() throws Exception {
     List<Product> products = List.of(
-        new Product("name", "imageUrl", 0, Semester.of(2026, 2), Money.of(0)),
-        new Product("name", "imageUrl", 0, Semester.of(2026, 2), Money.of(0))
+        Product.of("name", "imageUrl", 0, Semester.of(2026, 2), Money.of(0)),
+        Product.of("name", "imageUrl", 0, Semester.of(2026, 2), Money.of(0))
     );
     Pageable pageable = PageRequest.of(0, 1);
     int totalCount = 4;
@@ -52,7 +52,7 @@ public class ProductControllerTest {
 
   @Test
   void itShouldGetProductById() throws Exception {
-    Product product = new Product("name", "imageUrl", 0, Semester.of(2026, 2), Money.of(0));
+    Product product = Product.of("name", "imageUrl", 0, Semester.of(2026, 2), Money.of(0));
     UUID id = UUID.fromString("84490d7b-5f06-4443-b064-ef1cd76b9ced");
 
     BDDMockito.given(productService.getProductById(id)).willReturn(product);

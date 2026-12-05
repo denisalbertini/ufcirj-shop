@@ -20,11 +20,11 @@ public class ProductService {
   public Page<Product> getProductsPage(int pageNumber, int pageSize) {
     Pageable pageable = PageRequest.of(pageNumber, pageSize);
 
-    return this.productRepository.findAll(pageable);
+    return productRepository.findAll(pageable);
   }
 
   public Product getProductById(UUID id) {
-    Optional<Product> record = this.productRepository.findById(id);
+    Optional<Product> record = productRepository.findById(id);
 
     if (record.isEmpty()) {
       throw new HttpException(HttpStatus.NOT_FOUND, ProductMessages.NOT_FOUND);

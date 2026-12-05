@@ -11,7 +11,7 @@ public class Employee extends User {
     super();
   }
 
-  public Employee(
+  private Employee(
       String name,
       String surname,
       String registration,
@@ -20,6 +20,17 @@ public class Employee extends User {
       Money balance
   ) {
     super(name, surname, registration, email, password, balance);
+  }
+
+  public static Employee of(
+      String name,
+      String surname,
+      String registration,
+      String email,
+      String password,
+      Money balance
+  ) {
+    return new Employee(name, surname, registration, email, password, balance);
   }
 
   @Override

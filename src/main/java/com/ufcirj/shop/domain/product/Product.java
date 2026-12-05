@@ -8,6 +8,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Entity
@@ -27,7 +28,7 @@ public class Product {
   protected Product() {
   }
 
-  public Product(String name, String imageUrl, int stock, Semester release, Money price) {
+  private Product(String name, String imageUrl, int stock, Semester release, Money price) {
     this.name = name;
     this.imageUrl = imageUrl;
     this.stock = stock;
@@ -36,6 +37,10 @@ public class Product {
 
     this.totalUnitsSold = 0;
     this.promotion = null;
+  }
+
+  public static Product of(String name, String imageUrl, int stock, Semester release, Money price) {
+    return new Product(name, imageUrl, stock, release, price);
   }
 
   public UUID getId() {

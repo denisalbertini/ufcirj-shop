@@ -18,9 +18,13 @@ public class Promotion {
   protected Promotion() {
   }
 
-  public Promotion(String description, Percentage discount) {
+  private Promotion(String description, Percentage discount) {
     this.description = description;
     this.discount = discount;
+  }
+
+  public static Promotion of(String description, Percentage discount) {
+    return new Promotion(description, discount);
   }
 
   public UUID getId() {

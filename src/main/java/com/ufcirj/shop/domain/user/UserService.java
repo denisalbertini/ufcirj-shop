@@ -21,40 +21,39 @@ public class UserService {
   }
 
   public void login(String identifier, String password) {
-    Object rawUserId = this.session.getAttribute(UserConstants.USER_ID_SESSION_KEY);
+    Object rawUserId = session.getAttribute(UserConstants.SESSION_KEY);
 
     if (rawUserId instanceof UUID) {
       throw new HttpException(HttpStatus.BAD_REQUEST, UserMessages.LOGGED_IN_ALREADY);
     }
 
-    Optional<User> userRecord =
-        this.userRepository.findByRegistrationOrEmail(identifier, identifier);
+    Optional<User> userRecord = userRepository.findByRegistrationOrEmail(identifier, identifier);
 
     if (userRecord.isEmpty()
-        || !this.passwordEncoder.matches(password, userRecord.get().getPassword())) {
+        || !passwordEncoder.matches(password, userRecord.get().getPassword())) {
       throw new HttpException(HttpStatus.BAD_REQUEST, UserMessages.INVALID_CREDENTIALS);
     }
 
-    this.session.setAttribute(UserConstants.USER_ID_SESSION_KEY, userRecord.get().getId());
+    session.setAttribute(UserConstants.SESSION_KEY, userRecord.get().getId());
   }
 
   public void logout() {
-    Object rawUserId = this.session.getAttribute(UserConstants.USER_ID_SESSION_KEY);
+    Object rawUserId = session.getAttribute(UserConstants.SESSION_KEY);
 
     if (rawUserId == null) {
       throw new HttpException(HttpStatus.BAD_REQUEST, UserMessages.NO_USER_LOGGED_IN);
     }
 
-    this.session.close();
+    session.close();
   }
 
   public User getActiveUser() {
-    Object rawUserId = this.session.getAttribute(UserConstants.USER_ID_SESSION_KEY);
+    Object rawUserId = session.getAttribute(UserConstants.SESSION_KEY);
 
     if (!(rawUserId instanceof UUID userId)) {
       throw new HttpException(HttpStatus.NOT_FOUND, UserMessages.NO_USER_LOGGED_IN);
     }
 
-    return this.userRepository.findById(userId).get();
+    return userRepository.findById(userId).get();
   }
 }

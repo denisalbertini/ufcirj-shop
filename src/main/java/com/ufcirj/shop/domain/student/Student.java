@@ -11,7 +11,7 @@ public class Student extends User {
     super();
   }
 
-  public Student(
+  private Student(
       String name,
       String surname,
       String registration,
@@ -20,6 +20,17 @@ public class Student extends User {
       Money balance
   ) {
     super(name, surname, registration, email, password, balance);
+  }
+
+  public static Student of(
+      String name,
+      String surname,
+      String registration,
+      String email,
+      String password,
+      Money balance
+  ) {
+    return new Student(name, surname, registration, email, password, balance);
   }
 
   @Override
