@@ -1,18 +1,22 @@
 package com.ufcirj.shop.product;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import com.ufcirj.shop.domain.money.Money;
 import com.ufcirj.shop.domain.product.Product;
-import com.ufcirj.shop.domain.product.ProductRepository;
+import com.ufcirj.shop.domain.product.ProductMessages;
 import com.ufcirj.shop.domain.product.ProductService;
 import com.ufcirj.shop.domain.promotion.Promotion;
 import com.ufcirj.shop.domain.semester.Semester;
+import com.ufcirj.shop.exception.HttpException;
+import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.test.context.jdbc.Sql;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -28,9 +32,7 @@ public class ProductServiceIntegrationTest {
   private static final PostgreSQLContainer postgres =
       new PostgreSQLContainer(DockerImageName.parse("postgres:18-alpine"));
   @Autowired
-  ProductService productService;
-  @Autowired
-  ProductRepository productRepository;
+  private ProductService productService;
 
   @Test
   void itShouldReturnTheFirstProductsPage() {
@@ -50,6 +52,16 @@ public class ProductServiceIntegrationTest {
     assertEquals(2, productsPage.getTotalPages());
     assertEquals(false, productsPage.hasNext());
     assertEquals(true, productsPage.hasPrevious());
+  }
+
+  @Test
+  void itShouldThrowWhenTryingToGetProductThatDoesNotExist() {
+    HttpException e = assertThrows(HttpException.class, () -> productService.getProductById(UUID.fromString(
+        "75590d7b-5f06-4443-b064-ef1cd76b9ced"
+    )));
+
+    assertEquals(HttpStatus.NOT_FOUND, e.getStatus());
+    assertEquals(List.of(ProductMessages.NOT_FOUND), e.getErrors());
   }
 
   @Test
