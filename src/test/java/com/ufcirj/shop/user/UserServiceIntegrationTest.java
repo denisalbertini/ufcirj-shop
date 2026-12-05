@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import com.ufcirj.shop.domain.user.User;
 import com.ufcirj.shop.domain.user.UserMessages;
-import com.ufcirj.shop.domain.user.UserRepository;
 import com.ufcirj.shop.domain.user.UserService;
 import com.ufcirj.shop.exception.HttpException;
 import java.util.List;
@@ -36,11 +35,9 @@ public class UserServiceIntegrationTest {
   private static final GenericContainer<?> redis =
       new GenericContainer<>(DockerImageName.parse("redis:8.12-alpine")).withExposedPorts(6379);
   @Autowired
-  UserService userService;
+  private RedisConnectionFactory redisConnectionFactory;
   @Autowired
-  UserRepository userRepository;
-  @Autowired
-  RedisConnectionFactory redisConnectionFactory;
+  private UserService userService;
 
   @BeforeEach
   void cleanUpBetweenTests() {
