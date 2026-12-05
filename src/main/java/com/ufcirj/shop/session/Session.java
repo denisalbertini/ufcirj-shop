@@ -13,18 +13,18 @@ public class Session {
   }
 
   private HttpSession getHttpSession() {
-    return this.request.getSession();
+    return request.getSession();
   }
 
   public Object getAttribute(String key) {
-    return this.getHttpSession().getAttribute(key);
+    return getHttpSession().getAttribute(key);
   }
 
   public void setAttribute(String key, Object attribute) {
-    this.getHttpSession().setAttribute(key, attribute);
+    getHttpSession().setAttribute(key, attribute);
   }
 
   public void close() {
-    this.getHttpSession().invalidate();
+    getHttpSession().invalidate();
   }
 }
