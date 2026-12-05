@@ -164,6 +164,7 @@
 							<trailingCommas>true</trailingCommas>
 						</princeOfSpace>
 						<formatAnnotations />
+						<removeUnusedImports />
 					</java>
 				</configuration>
 				<executions>
