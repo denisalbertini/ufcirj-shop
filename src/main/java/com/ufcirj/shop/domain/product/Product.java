@@ -78,4 +78,16 @@ public class Product {
   public void setPromotion(Promotion promotion) {
     this.promotion = promotion;
   }
+
+  public Money getPromotionalPrice() {
+    if (promotion == null) {
+      return null;
+    }
+
+    BigDecimal decimalValue =
+        promotion.getDiscount().getValue().multiply(BigDecimal.valueOf(price.getAmountInCents()));
+    int intValue = decimalValue.unscaledValue().intValue();
+
+    return Money.of(intValue);
+  }
 }
