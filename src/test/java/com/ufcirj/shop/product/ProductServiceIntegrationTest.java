@@ -65,7 +65,7 @@ public class ProductServiceIntegrationTest {
   }
 
   @Test
-  void itShouldGetTheProductById() {
+  void itShouldGetAProductWithNoPromotionById() {
     UUID id = UUID.fromString("84490d7b-5f06-4443-b064-ef1cd76b9ced");
     String name = "Neko Shirt";
     String imageUrl = "/src/img/neko_shirt.webp";
@@ -86,5 +86,31 @@ public class ProductServiceIntegrationTest {
     assertEquals(release.getYear(), product.getRelease().getYear());
     assertEquals(price.getAmountInCents(), product.getPrice().getAmountInCents());
     assertEquals(promotion, product.getPromotion());
+  }
+
+  @Test
+  void itShouldGetAProductWithPromotionById() {
+    UUID id = UUID.fromString("ecfe344b-1437-4774-a4b5-580a2dc4ae7d");
+    String name = "Black Jeans";
+    String imageUrl = "/src/img/black_jeans.webp";
+    int stock = 0;
+    int totalUnitsSold = 320;
+    Semester release = Semester.of(2024, 2);
+    Money price = Money.of(12990);
+    String promotionDescription = "Black Friday";
+    int promotionalPriceAmountInCents = 9743;
+
+    Product product = productService.getProductById(id);
+
+    assertEquals(id, product.getId());
+    assertEquals(name, product.getName());
+    assertEquals(imageUrl, product.getImageUrl());
+    assertEquals(stock, product.getStock());
+    assertEquals(totalUnitsSold, product.getTotalUnitsSold());
+    assertEquals(release.getHalf(), product.getRelease().getHalf());
+    assertEquals(release.getYear(), product.getRelease().getYear());
+    assertEquals(price.getAmountInCents(), product.getPrice().getAmountInCents());
+    assertEquals(promotionDescription, product.getPromotion().getDescription());
+    assertEquals(promotionalPriceAmountInCents, product.getPromotionalPrice().getAmountInCents());
   }
 }

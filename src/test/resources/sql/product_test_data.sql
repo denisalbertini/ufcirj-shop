@@ -1,5 +1,5 @@
 INSERT INTO promotion (id, description, discount) VALUES
-('518bb7dd-2dac-4c63-9131-d754443596c9', 'Black Friday', 0.2),
+('518bb7dd-2dac-4c63-9131-d754443596c9', 'Black Friday', 0.25),
 ('35609774-d44b-4a95-be09-180326578f1f', 'Monday Sale', 0.1);
 
 INSERT INTO product (id, name, image_url, stock, total_units_sold, release, price, promotion_id) VALUES
