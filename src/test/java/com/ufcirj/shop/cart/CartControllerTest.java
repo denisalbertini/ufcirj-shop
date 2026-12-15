@@ -39,7 +39,7 @@ public class CartControllerTest {
       .perform(MockMvcRequestBuilders.get("/carts"))
       .andExpect(MockMvcResultMatchers.status().isOk())
       .andExpect(MockMvcResultMatchers.jsonPath("$.size").value(0))
-      .andExpect(MockMvcResultMatchers.jsonPath("$.total.amountInCents").value(0));
+      .andExpect(MockMvcResultMatchers.jsonPath("$.total.amount").value(0));
   }
 
   @Test

@@ -1,5 +1,6 @@
 package com.ufcirj.shop.domain.cart;
 
+import java.math.BigDecimal;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.UUID;
@@ -29,7 +30,7 @@ public class Cart {
   }
 
   public Money getTotal() {
-    Money total = Money.of(0);
+    Money total = Money.of(BigDecimal.ZERO);
     Iterator<Item> iterator = items.iterator();
 
     while (iterator.hasNext()) {

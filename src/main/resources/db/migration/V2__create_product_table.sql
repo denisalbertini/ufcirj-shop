@@ -11,7 +11,7 @@ CREATE TABLE Product (
   stock INT NOT NULL,
   total_units_sold INT NOT NULL,
   release VARCHAR(6) NOT NULL,
-  price INT NOT NULL,
+  price DECIMAL(15, 2) NOT NULL,
   promotion_id UUID,
   CONSTRAINT fk_product_promotion FOREIGN KEY (promotion_id) REFERENCES Promotion(id)
 );

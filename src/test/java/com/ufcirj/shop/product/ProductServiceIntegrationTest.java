@@ -9,6 +9,7 @@ import com.ufcirj.shop.domain.product.ProductService;
 import com.ufcirj.shop.domain.promotion.Promotion;
 import com.ufcirj.shop.domain.semester.Semester;
 import com.ufcirj.shop.exception.HttpException;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -72,7 +73,7 @@ public class ProductServiceIntegrationTest {
     int stock = 120;
     int totalUnitsSold = 450;
     Semester release = Semester.of(2024, 1);
-    Money price = Money.of(5990);
+    Money price = Money.of(BigDecimal.valueOf(59.90));
     Promotion promotion = null;
 
     Product product = productService.getProductById(id);
@@ -84,7 +85,7 @@ public class ProductServiceIntegrationTest {
     assertEquals(totalUnitsSold, product.getTotalUnitsSold());
     assertEquals(release.getHalf(), product.getRelease().getHalf());
     assertEquals(release.getYear(), product.getRelease().getYear());
-    assertEquals(price.getAmountInCents(), product.getPrice().getAmountInCents());
+    assertEquals(price.getAmount(), product.getPrice().getAmount());
     assertEquals(promotion, product.getPromotion());
   }
 
@@ -96,9 +97,9 @@ public class ProductServiceIntegrationTest {
     int stock = 0;
     int totalUnitsSold = 320;
     Semester release = Semester.of(2024, 2);
-    Money price = Money.of(12990);
+    Money price = Money.of(BigDecimal.valueOf(129.90));
     String promotionDescription = "Black Friday";
-    int promotionalPriceAmountInCents = 9743;
+    BigDecimal promotionalPriceAmount = BigDecimal.valueOf(97.43);
 
     Product product = productService.getProductById(id);
 
@@ -109,8 +110,8 @@ public class ProductServiceIntegrationTest {
     assertEquals(totalUnitsSold, product.getTotalUnitsSold());
     assertEquals(release.getHalf(), product.getRelease().getHalf());
     assertEquals(release.getYear(), product.getRelease().getYear());
-    assertEquals(price.getAmountInCents(), product.getPrice().getAmountInCents());
+    assertEquals(price.getAmount(), product.getPrice().getAmount());
     assertEquals(promotionDescription, product.getPromotion().getDescription());
-    assertEquals(promotionalPriceAmountInCents, product.getPromotionalPrice().getAmountInCents());
+    assertEquals(promotionalPriceAmount, product.getPromotionalPrice().getAmount());
   }
 }

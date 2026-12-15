@@ -7,6 +7,6 @@ CREATE TABLE "user" (
   registration VARCHAR(11) NOT NULL UNIQUE,
   email VARCHAR(100) NOT NULL UNIQUE,
   password VARCHAR(255) NOT NULL, 
-  balance INT NOT NULL, 
+  balance DECIMAL(15, 2) NOT NULL, 
   role user_role NOT NULL
 );

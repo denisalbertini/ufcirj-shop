@@ -10,7 +10,7 @@ INSERT INTO product (id, name, image_url, stock, total_units_sold, release, pric
   120, 
   450, 
   '2024-1', 
-  5990, 
+  59.90, 
   NULL
 ),
 (
@@ -20,7 +20,7 @@ INSERT INTO product (id, name, image_url, stock, total_units_sold, release, pric
   0, 
   320, 
   '2024-2', 
-  12990, 
+  129.90, 
   (SELECT id FROM promotion WHERE description = 'Black Friday')
 ),
 (
@@ -30,6 +30,6 @@ INSERT INTO product (id, name, image_url, stock, total_units_sold, release, pric
   60, 
   210, 
   '2024-1', 
-  6090, 
+  60.90, 
   (SELECT id FROM promotion WHERE description = 'Monday Sale')
 );

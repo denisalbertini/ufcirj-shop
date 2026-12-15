@@ -9,7 +9,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.UUID;
 
 @Entity
@@ -85,21 +84,11 @@ public class Product {
       return null;
     }
 
-    BigDecimal multiplier = promotion
-      .getDiscount()
-      .getValue()
-      .subtract(BigDecimal.valueOf(1))
-      .abs();
+    BigDecimal multiplier = promotion.getDiscount().getValue().subtract(BigDecimal.ONE).abs();
 
-    BigDecimal decimalValue =
-        multiplier.multiply(BigDecimal.valueOf(price.getAmountInCents()).movePointLeft(2));
+    Money promotionalPrice = price;
+    promotionalPrice.multiply(multiplier);
 
-    if (decimalValue.scale() > 2) {
-      decimalValue = decimalValue.setScale(2, RoundingMode.HALF_UP);
-    }
-
-    int intValue = decimalValue.unscaledValue().intValue();
-
-    return Money.of(intValue);
+    return promotionalPrice;
   }
 }

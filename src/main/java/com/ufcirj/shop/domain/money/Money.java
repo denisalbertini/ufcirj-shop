@@ -2,43 +2,58 @@ package com.ufcirj.shop.domain.money;
 
 import com.ufcirj.shop.exception.HttpException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.NumberFormat;
 import java.util.Locale;
 import org.springframework.http.HttpStatus;
 
 public class Money {
-  private int amountInCents;
+  private BigDecimal amount;
 
   protected Money() {
   }
 
-  private Money(int amountInCents) {
-    this.amountInCents = amountInCents;
+  private Money(BigDecimal amount) {
+    this.amount = amount;
   }
 
-  public static Money of(int amountInCents) {
-    if (amountInCents < 0) {
+  public static Money of(BigDecimal amount) {
+    if (amount.compareTo(BigDecimal.ZERO) == -1) {
       throw new HttpException(HttpStatus.BAD_REQUEST, MoneyMessages.INVALID_AMOUNT);
     }
 
-    return new Money(amountInCents);
+    if (amount.scale() != 2) {
+      amount = amount.setScale(2, RoundingMode.FLOOR);
+    }
+
+    return new Money(amount);
   }
 
-  public int getAmountInCents() {
-    return amountInCents;
+  public BigDecimal getAmount() {
+    return amount;
   }
 
   public String getFormattedAmount() {
-    return NumberFormat
-      .getNumberInstance(Locale.of("pt", "BR"))
-      .format(BigDecimal.valueOf(amountInCents).movePointLeft(2));
+    return NumberFormat.getNumberInstance(Locale.of("pt", "BR")).format(amount);
   }
 
-  public void add(Money amount) {
-    amountInCents += amount.getAmountInCents();
+  public void add(Money value) {
+    amount = amount.add(value.getAmount());
   }
 
-  public void deduct(Money amount) {
-    amountInCents -= amount.getAmountInCents();
+  public void deduct(Money value) {
+    amount = amount.subtract(value.getAmount());
+  }
+
+  public void multiply(BigDecimal value) {
+    BigDecimal multipliedAmount = amount.multiply(value);
+
+    if (value.compareTo(BigDecimal.ZERO) >= 0 && value.compareTo(BigDecimal.ONE) <= 0) {
+      multipliedAmount = multipliedAmount.setScale(2, RoundingMode.CEILING);
+    } else if (value.compareTo(BigDecimal.ONE) == 1) {
+      multipliedAmount = multipliedAmount.setScale(2, RoundingMode.FLOOR);
+    }
+
+    amount = multipliedAmount;
   }
 }

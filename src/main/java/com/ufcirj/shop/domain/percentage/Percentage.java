@@ -15,8 +15,7 @@ public class Percentage {
   }
 
   public static Percentage of(BigDecimal value) {
-    if (value.compareTo(BigDecimal.valueOf(0)) < 0
-        || value.compareTo(BigDecimal.valueOf(100)) > 0) {
+    if (value.compareTo(BigDecimal.ZERO) < 0 || value.compareTo(BigDecimal.valueOf(100)) > 0) {
       throw new HttpException(HttpStatus.BAD_REQUEST, PercentageMessages.INVALID_VALUE);
     }
 

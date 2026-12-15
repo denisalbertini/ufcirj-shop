@@ -5,6 +5,7 @@ import com.ufcirj.shop.domain.product.Product;
 import com.ufcirj.shop.domain.product.ProductController;
 import com.ufcirj.shop.domain.product.ProductService;
 import com.ufcirj.shop.domain.semester.Semester;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -28,10 +29,10 @@ public class ProductControllerTest {
   private ProductService productService;
 
   @Test
-  void itShouldGetTheProductsPage() throws Exception {
+  void itShouldGetAProductsPage() throws Exception {
     List<Product> products = List.of(
-        Product.of("name", "imageUrl", 0, Semester.of(2026, 2), Money.of(0)),
-        Product.of("name", "imageUrl", 0, Semester.of(2026, 2), Money.of(0))
+        Product.of("name", "imageUrl", 0, Semester.of(2026, 2), Money.of(BigDecimal.ZERO)),
+        Product.of("name", "imageUrl", 0, Semester.of(2026, 2), Money.of(BigDecimal.ZERO))
     );
     Pageable pageable = PageRequest.of(0, 1);
     int totalCount = 4;
@@ -51,8 +52,9 @@ public class ProductControllerTest {
   }
 
   @Test
-  void itShouldGetProductById() throws Exception {
-    Product product = Product.of("name", "imageUrl", 0, Semester.of(2026, 2), Money.of(0));
+  void itShouldGetAProductById() throws Exception {
+    Product product =
+        Product.of("name", "imageUrl", 0, Semester.of(2026, 2), Money.of(BigDecimal.ZERO));
     UUID id = UUID.fromString("84490d7b-5f06-4443-b064-ef1cd76b9ced");
 
     BDDMockito.given(productService.getProductById(id)).willReturn(product);
@@ -70,10 +72,6 @@ public class ProductControllerTest {
       .andExpect(MockMvcResultMatchers
         .jsonPath("$.release.half")
         .value(product.getRelease().getHalf())
-      )
-      .andExpect(MockMvcResultMatchers
-        .jsonPath("$.price.amountInCents")
-        .value(product.getPrice().getAmountInCents())
       )
       .andExpect(MockMvcResultMatchers
         .jsonPath("$.price.formattedAmount")

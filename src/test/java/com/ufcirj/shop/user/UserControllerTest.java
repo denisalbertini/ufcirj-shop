@@ -6,6 +6,7 @@ import com.ufcirj.shop.domain.user.User;
 import com.ufcirj.shop.domain.user.UserController;
 import com.ufcirj.shop.domain.user.UserLoginData;
 import com.ufcirj.shop.domain.user.UserService;
+import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 import org.mockito.BDDMockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -83,7 +84,15 @@ public class UserControllerTest {
 
   @Test
   void itShouldReturnTheActiveUser() throws Exception {
-    User user = Student.of("name", "surname", "registration", "email", "password", Money.of(0));
+    User user =
+        Student.of(
+            "name",
+            "surname",
+            "registration",
+            "email",
+            "password",
+            Money.of(BigDecimal.ZERO)
+    );
 
     BDDMockito.given(userService.getActiveUser()).willReturn(user);
 

@@ -1,5 +1,6 @@
 package com.ufcirj.shop.domain.item;
 
+import java.math.BigDecimal;
 import java.util.Objects;
 import org.springframework.http.HttpStatus;
 import com.ufcirj.shop.domain.money.Money;
@@ -51,9 +52,9 @@ public class Item {
   public Money getSubtotal() {
     Money promotionalPrice = product.getPromotionalPrice();
 
-    Money productSalePrice = promotionalPrice != null ? promotionalPrice : product.getPrice();
+    Money subtotal = promotionalPrice != null ? promotionalPrice : product.getPrice();
 
-    Money subtotal = Money.of(productSalePrice.getAmountInCents() * quantity);
+    subtotal.multiply(BigDecimal.valueOf(quantity));
 
     return subtotal;
   }
