@@ -1,27 +1,26 @@
 package com.ufcirj.shop.domain.cart;
 
 import java.math.BigDecimal;
-import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.UUID;
-import com.ufcirj.shop.domain.item.Item;
+import com.ufcirj.shop.domain.cart.item.CartItem;
 import com.ufcirj.shop.domain.money.Money;
 
 public class Cart {
-  private LinkedHashSet<Item> items;
+  private LinkedHashSet<CartItem> items;
 
   protected Cart() {
   }
 
-  private Cart(LinkedHashSet<Item> items) {
+  private Cart(LinkedHashSet<CartItem> items) {
     this.items = items;
   }
 
-  public static Cart of(LinkedHashSet<Item> items) {
+  public static Cart of(LinkedHashSet<CartItem> items) {
     return new Cart(items);
   }
 
-  public LinkedHashSet<Item> getItems() {
+  public LinkedHashSet<CartItem> getItems() {
     return items;
   }
 
@@ -31,16 +30,21 @@ public class Cart {
 
   public Money getTotal() {
     Money total = Money.of(BigDecimal.ZERO);
-    Iterator<Item> iterator = items.iterator();
 
-    while (iterator.hasNext()) {
-      total.add(iterator.next().getSubtotal());
+    for (CartItem item : items) {
+      Money subtotal = item.getSubtotal();
+
+      total.add(subtotal);
     }
 
     return total;
   }
 
-  public void add(Item item) {
+  public boolean isEmpty() {
+    return items.isEmpty();
+  }
+
+  public void add(CartItem item) {
     boolean added = items.add(item);
 
     if (!added) {
@@ -60,7 +64,7 @@ public class Cart {
       .ifPresent(item -> item.setQuantity(quantity));
   }
 
-  public void remove(Item item) {
+  public void remove(CartItem item) {
     items.remove(item);
   }
 

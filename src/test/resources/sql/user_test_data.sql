@@ -8,4 +8,14 @@ INSERT INTO "user" (id, name, surname, registration, email, password, balance, r
   '$argon2id$v=19$m=16384,t=2,p=1$Nbz36Q4FYjr4RgDroV3aSg$+zYwC/772sAngJm1UWlrXVMrwjnAmne809ZvbYK+6Y4', 
   1000000.00, 
   'Student'
+),
+(
+  '00f614f0-b866-4406-b1f3-15fd32a04384', 
+  'Employee', 
+  'Doe', 
+  '2222222GSIS', 
+  'employee@ufci-rj.br', 
+  '$argon2id$v=19$m=16384,t=2,p=1$ET6AjdSZhRqWgO5qd2NwHA$M5f91brp+EJNxIRDlmxN+7eSuIQK5zz/SBORvGdwiMI', 
+  0.00, 
+  'Employee'
 );

@@ -14,6 +14,7 @@ public class SessionConfig {
       .builder()
       .allowIfSubType("com.ufcirj.")
       .allowIfSubType("java.util.")
+      .allowIfSubType("java.math.")
       .build();
 
     return GenericJacksonJsonRedisSerializer.builder().enableDefaultTyping(validator).build();

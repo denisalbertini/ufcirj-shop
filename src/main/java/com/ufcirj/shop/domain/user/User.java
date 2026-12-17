@@ -1,7 +1,10 @@
 package com.ufcirj.shop.domain.user;
 
 import com.ufcirj.shop.domain.money.Money;
+import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.Column;
 import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -24,6 +27,8 @@ public abstract class User {
   private String registration;
   private String email;
   private String password;
+  @Embedded
+  @AttributeOverride(name = "amount", column = @Column(name = "balance"))
   private Money balance;
 
   protected User() {

@@ -22,9 +22,9 @@ import org.testcontainers.utility.DockerImageName;
 import com.ufcirj.shop.domain.cart.Cart;
 import com.ufcirj.shop.domain.cart.CartMessages;
 import com.ufcirj.shop.domain.cart.CartService;
-import com.ufcirj.shop.domain.item.Item;
-import com.ufcirj.shop.domain.item.ItemToAdd;
-import com.ufcirj.shop.domain.item.ItemToAlter;
+import com.ufcirj.shop.domain.cart.item.CartItem;
+import com.ufcirj.shop.domain.cart.item.CartItemToAdd;
+import com.ufcirj.shop.domain.cart.item.CartItemToAlter;
 import com.ufcirj.shop.exception.HttpException;
 
 @SpringBootTest
@@ -68,7 +68,7 @@ public class CartServiceIntegrationTest {
   void itShouldThrowWhenTryingToAddAnItemWithNoStock() {
     UUID id = UUID.fromString("ecfe344b-1437-4774-a4b5-580a2dc4ae7d");
     int quantity = 1;
-    ItemToAdd itemToAdd = new ItemToAdd(id, quantity);
+    CartItemToAdd itemToAdd = new CartItemToAdd(id, quantity);
 
     HttpException e = assertThrows(HttpException.class, () -> cartService.addItem(itemToAdd));
 
@@ -80,10 +80,10 @@ public class CartServiceIntegrationTest {
   void itShouldAddValidItem() {
     UUID id = UUID.fromString("84490d7b-5f06-4443-b064-ef1cd76b9ced");
     int quantity = 1;
-    ItemToAdd itemToAdd = new ItemToAdd(id, quantity);
+    CartItemToAdd itemToAdd = new CartItemToAdd(id, quantity);
 
     cartService.addItem(itemToAdd);
-    Item item = cartService.getCart().getItems().getFirst();
+    CartItem item = cartService.getCart().getItems().getFirst();
     UUID productId = item.getProduct().getId();
     int itemQuantity = item.getQuantity();
 
@@ -96,7 +96,7 @@ public class CartServiceIntegrationTest {
   void itShouldIncrementItemQuantityWhenAddingAnItemThatIsAlreadyAdded() {
     UUID id = UUID.fromString("84490d7b-5f06-4443-b064-ef1cd76b9ced");
     int quantity = 1;
-    ItemToAdd itemToAdd = new ItemToAdd(id, quantity);
+    CartItemToAdd itemToAdd = new CartItemToAdd(id, quantity);
     cartService.addItem(itemToAdd);
 
     cartService.addItem(itemToAdd);
@@ -109,13 +109,13 @@ public class CartServiceIntegrationTest {
   void itShouldAlterAnItem() {
     UUID id = UUID.fromString("84490d7b-5f06-4443-b064-ef1cd76b9ced");
     int quantity = 1;
-    ItemToAdd itemToAdd = new ItemToAdd(id, quantity);
+    CartItemToAdd itemToAdd = new CartItemToAdd(id, quantity);
     cartService.addItem(itemToAdd);
     int newQuantity = 2;
-    ItemToAlter itemToAlter = new ItemToAlter(id, newQuantity);
+    CartItemToAlter itemToAlter = new CartItemToAlter(id, newQuantity);
 
     cartService.alterItem(itemToAlter);
-    Item item = cartService.getCart().getItems().getFirst();
+    CartItem item = cartService.getCart().getItems().getFirst();
     UUID productId = item.getProduct().getId();
     int itemQuantity = item.getQuantity();
 
@@ -127,7 +127,7 @@ public class CartServiceIntegrationTest {
   void itShouldRemoveAnItem() {
     UUID id = UUID.fromString("84490d7b-5f06-4443-b064-ef1cd76b9ced");
     int quantity = 1;
-    ItemToAdd itemToAdd = new ItemToAdd(id, quantity);
+    CartItemToAdd itemToAdd = new CartItemToAdd(id, quantity);
     cartService.addItem(itemToAdd);
 
     cartService.removeItem(id);

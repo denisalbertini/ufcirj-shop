@@ -23,7 +23,7 @@ public class UserService {
   public void login(String identifier, String password) {
     Object rawUserId = session.getAttribute(UserConstants.SESSION_KEY);
 
-    if (rawUserId instanceof UUID) {
+    if (rawUserId instanceof String) {
       throw new HttpException(HttpStatus.BAD_REQUEST, UserMessages.LOGGED_IN_ALREADY);
     }
 
@@ -34,7 +34,7 @@ public class UserService {
       throw new HttpException(HttpStatus.BAD_REQUEST, UserMessages.INVALID_CREDENTIALS);
     }
 
-    session.setAttribute(UserConstants.SESSION_KEY, userRecord.get().getId());
+    session.setAttribute(UserConstants.SESSION_KEY, userRecord.get().getId().toString());
   }
 
   public void logout() {
@@ -50,10 +50,10 @@ public class UserService {
   public User getActiveUser() {
     Object rawUserId = session.getAttribute(UserConstants.SESSION_KEY);
 
-    if (!(rawUserId instanceof UUID userId)) {
+    if (!(rawUserId instanceof String userId)) {
       throw new HttpException(HttpStatus.NOT_FOUND, UserMessages.NO_USER_LOGGED_IN);
     }
 
-    return userRepository.findById(userId).get();
+    return userRepository.findById(UUID.fromString(userId)).get();
   }
 }

@@ -7,6 +7,7 @@ import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import jakarta.persistence.EntityNotFoundException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -28,6 +29,13 @@ public class GlobalExceptionHandler {
       .toList();
 
     ErrorResponse response = new ErrorResponse(HttpStatus.BAD_REQUEST, errors);
+
+    return ResponseEntity.status(response.getStatus()).body(response);
+  }
+
+  @ExceptionHandler(EntityNotFoundException.class)
+  public ResponseEntity<ErrorResponse> handleEntityNotFoundException(EntityNotFoundException e) {
+    ErrorResponse response = new ErrorResponse(HttpStatus.NOT_FOUND, List.of(e.getMessage()));
 
     return ResponseEntity.status(response.getStatus()).body(response);
   }

@@ -3,6 +3,9 @@ package com.ufcirj.shop.domain.product;
 import com.ufcirj.shop.domain.money.Money;
 import com.ufcirj.shop.domain.promotion.Promotion;
 import com.ufcirj.shop.domain.semester.Semester;
+import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,6 +24,8 @@ public class Product {
   private int stock;
   private int totalUnitsSold;
   private Semester release;
+  @Embedded
+  @AttributeOverride(name = "amount", column = @Column(name = "price"))
   private Money price;
   @ManyToOne
   private Promotion promotion;

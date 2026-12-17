@@ -12,9 +12,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import com.ufcirj.shop.domain.cart.Cart;
 import com.ufcirj.shop.domain.cart.CartController;
 import com.ufcirj.shop.domain.cart.CartService;
-import com.ufcirj.shop.domain.item.Item;
-import com.ufcirj.shop.domain.item.ItemToAdd;
-import com.ufcirj.shop.domain.item.ItemToAlter;
+import com.ufcirj.shop.domain.cart.item.CartItem;
+import com.ufcirj.shop.domain.cart.item.CartItemToAdd;
+import com.ufcirj.shop.domain.cart.item.CartItemToAlter;
 import tools.jackson.databind.ObjectMapper;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
@@ -30,7 +30,7 @@ public class CartControllerTest {
 
   @Test
   void itShouldGetTheCart() throws Exception {
-    LinkedHashSet<Item> items = new LinkedHashSet<>();
+    LinkedHashSet<CartItem> items = new LinkedHashSet<>();
     Cart cart = Cart.of(items);
 
     BDDMockito.given(cartService.getCart()).willReturn(cart);
@@ -57,7 +57,7 @@ public class CartControllerTest {
   void itShouldAddAnItemToTheCart() throws Exception {
     UUID id = UUID.fromString("189edf2e-49ae-4fab-b778-f6df414df4c1");
     int quantity = 1;
-    ItemToAdd itemToAdd = new ItemToAdd(id, quantity);
+    CartItemToAdd itemToAdd = new CartItemToAdd(id, quantity);
 
     mockMvc
       .perform(MockMvcRequestBuilders
@@ -72,7 +72,7 @@ public class CartControllerTest {
   void itShouldAlterAnItemFromTheCart() throws Exception {
     UUID id = UUID.fromString("189edf2e-49ae-4fab-b778-f6df414df4c1");
     int quantity = 2;
-    ItemToAlter itemToAlter = new ItemToAlter(id, quantity);
+    CartItemToAlter itemToAlter = new CartItemToAlter(id, quantity);
 
     mockMvc
       .perform(MockMvcRequestBuilders
@@ -86,7 +86,7 @@ public class CartControllerTest {
   @Test
   void itShouldRemoveAnItemFromTheCart() throws Exception {
     UUID id = UUID.fromString("189edf2e-49ae-4fab-b778-f6df414df4c1");
-    LinkedHashSet<Item> items = new LinkedHashSet<>();
+    LinkedHashSet<CartItem> items = new LinkedHashSet<>();
     Cart cart = Cart.of(items);
 
     BDDMockito.given(cartService.removeItem(id)).willReturn(cart);

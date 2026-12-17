@@ -1,12 +1,14 @@
 package com.ufcirj.shop.domain.money;
 
 import com.ufcirj.shop.exception.HttpException;
+import jakarta.persistence.Embeddable;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.NumberFormat;
 import java.util.Locale;
 import org.springframework.http.HttpStatus;
 
+@Embeddable
 public class Money {
   private BigDecimal amount;
 
@@ -42,7 +44,13 @@ public class Money {
   }
 
   public void deduct(Money value) {
-    amount = amount.subtract(value.getAmount());
+    BigDecimal deductor = value.getAmount();
+
+    if (amount.compareTo(deductor) == -1) {
+      return;
+    }
+
+    amount = amount.subtract(deductor);
   }
 
   public void multiply(BigDecimal value) {

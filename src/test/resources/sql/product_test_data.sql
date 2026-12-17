@@ -27,9 +27,19 @@ INSERT INTO product (id, name, image_url, stock, total_units_sold, release, pric
   'f5441968-58c0-41d8-a1ae-fff78c5a94b7', 
   'White Cap', 
   '/src/img/white_cap.webp', 
-  60, 
+  5, 
   210, 
   '2024-1', 
   60.90, 
   (SELECT id FROM promotion WHERE description = 'Monday Sale')
+),
+(
+  '5c81a278-37e7-4d4f-959e-5f0fe3bc7264', 
+  'Mug', 
+  '/src/img/mug.webp', 
+  0, 
+  180, 
+  '2023-2', 
+  30.90, 
+  NULL
 );

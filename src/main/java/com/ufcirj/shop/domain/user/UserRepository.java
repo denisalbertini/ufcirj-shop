@@ -1,6 +1,7 @@
 package com.ufcirj.shop.domain.user;
 
 import com.ufcirj.shop.domain.money.Money;
+import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -15,6 +16,6 @@ public interface UserRepository extends JpaRepository<User, UUID> {
   Optional<Money> getBalanceById(@Param("id") UUID id);
 
   @Modifying
-  @Query("UPDATE User u SET u.balance = u.balance - :balance WHERE u.id = :id")
-  void subtractBalanceById(@Param("id") UUID id, @Param("balance") int amount);
+  @Query("UPDATE User u SET u.balance.amount = u.balance.amount - :amount WHERE u.id = :id")
+  void debitBalanceById(UUID id, BigDecimal amount);
 }
